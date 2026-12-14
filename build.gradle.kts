@@ -66,7 +66,7 @@ tasks.processResources {
 
 tasks.test {
     useJUnitPlatform()
-enable=false
+enabled = false
 }
 
 tasks.check {
