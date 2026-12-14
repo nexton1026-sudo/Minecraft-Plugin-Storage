@@ -134,3 +134,4 @@ Before deploying to an established server, back up the `plugins/Saugykla`
 directory. Verify region selection in both coordinate directions, deposits into
 new and existing barrels, multi-barrel overflow, resource refunds after barrel
 removal, highlighting, restart persistence, and legacy `chests.yml` migration.
+
