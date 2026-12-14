@@ -24,6 +24,7 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter")
     testImplementation("org.mockito:mockito-core:5.14.2")
     testImplementation("io.papermc.paper:paper-api:26.3.build.+")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 java {
