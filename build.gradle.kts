@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "lt.mredgariux"
-version = "1.4.1"
+version = "1.4.2"
 
 repositories {
     mavenCentral()
@@ -15,7 +15,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:1.20.1-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:26.3.build.+")
     implementation("com.github.MrEdgariux:CoreMessages:1.0.2") {
         isTransitive = false // Paper/Adventure are supplied by the server, not bundled.
     }
@@ -23,16 +23,16 @@ dependencies {
     testImplementation(platform("org.junit:junit-bom:5.11.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testImplementation("org.mockito:mockito-core:5.14.2")
-    testImplementation("io.papermc.paper:paper-api:1.20.1-R0.1-SNAPSHOT")
+    testImplementation("io.papermc.paper:paper-api:26.3.build.+")
 }
 
 java {
-    toolchain.languageVersion = JavaLanguageVersion.of(21)
+    toolchain.languageVersion = JavaLanguageVersion.of(25)
 }
 
 tasks.withType<JavaCompile>().configureEach {
     options.encoding = "UTF-8"
-    options.release = 21
+    options.release = 25
 }
 
 val compatibilityApiVersions = mapOf(
@@ -52,7 +52,7 @@ val compatibilityChecks = compatibilityApiVersions.map { (taskSuffix, apiVersion
         classpath = apiClasspath + configurations.runtimeClasspath.get()
         destinationDirectory = layout.buildDirectory.dir("compatibility/$taskSuffix")
         options.encoding = "UTF-8"
-        options.release = 21
+        options.release = 25
     }
 }
 
